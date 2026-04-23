@@ -4,9 +4,9 @@
   "description": "欣然的 Claude Code 新手学习笔记",
   "type": "module",
   "scripts": {
-    "dev": "vitepress dev docs",
-    "build": "vitepress build docs",
-    "preview": "vitepress preview docs"
+    "dev": "vitepress dev",
+    "build": "vitepress build",
+    "preview": "vitepress preview"
   },
   "keywords": ["claude-code", "notes", "learning"],
   "author": "欣然",
