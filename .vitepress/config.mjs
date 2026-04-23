@@ -7,6 +7,10 @@ export default {
   description: '新手视角的 Claude Code 笔记',
   lang: 'zh-CN',
 
+  // 构建产物路径 · 匹配 Cloudflare Dashboard 里设置的 docs/.vitepress/dist
+  // 这样 Cloudflare 找得到产物，无需进 Dashboard 改配置
+  outDir: './docs/.vitepress/dist',
+
   // 主题配置
   themeConfig: {
     // 顶部导航栏

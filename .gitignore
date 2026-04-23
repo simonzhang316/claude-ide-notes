@@ -2,7 +2,7 @@
 node_modules/
 
 # VitePress 构建产物和缓存
-.vitepress/dist/
+docs/.vitepress/dist/
 .vitepress/cache/
 
 # macOS 系统文件
