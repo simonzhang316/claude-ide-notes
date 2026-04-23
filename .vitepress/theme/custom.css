@@ -1,0 +1,488 @@
+/* ==========================================================================
+   Claude IDE 学习档 · Bitcoin DeFi 美学主题
+   基于 VitePress 默认主题，通过 CSS 变量和覆写注入"数字黄金"质感
+   ========================================================================== */
+
+/* ---------- 1. 字体加载：Space Grotesk + Inter + JetBrains Mono ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ---------- 2. 强制暗色 · Bitcoin DeFi 不做亮色 ---------- */
+:root {
+  color-scheme: dark;
+}
+
+/* ---------- 3. 设计令牌 · 色彩系统 ---------- */
+:root {
+  /* True Void 背景层次 */
+  --vp-c-bg: #030304;             /* 真空 · 站点主背景 */
+  --vp-c-bg-alt: #0F1115;         /* 暗物质 · 侧边栏、alt 区域 */
+  --vp-c-bg-soft: #0F1115;        /* 代码块软背景 */
+  --vp-c-bg-elv: #0F1115;         /* 悬浮菜单 */
+
+  /* 前景文字 */
+  --vp-c-text-1: #FFFFFF;         /* 主文字 · 纯光 */
+  --vp-c-text-2: #94A3B8;         /* 次要 · 星尘 */
+  --vp-c-text-3: #64748B;         /* 占位 */
+
+  /* 边界 · 几乎透明 */
+  --vp-c-border: rgba(255, 255, 255, 0.08);
+  --vp-c-divider: rgba(255, 255, 255, 0.06);
+  --vp-c-gutter: #030304;
+
+  /* 品牌色 · Bitcoin Orange → Burnt Orange → Digital Gold */
+  --vp-c-brand-1: #F7931A;        /* 主品牌 · 链接、交互 */
+  --vp-c-brand-2: #EA580C;        /* 次品牌 · hover 深化 */
+  --vp-c-brand-3: rgba(247, 147, 26, 0.14); /* 软背景 · 选中态 */
+  --vp-c-brand-soft: rgba(247, 147, 26, 0.14);
+
+  /* 状态色 · 继承品牌调 */
+  --vp-c-tip-1: #F7931A;
+  --vp-c-tip-2: #EA580C;
+  --vp-c-tip-3: rgba(247, 147, 26, 0.14);
+  --vp-c-tip-soft: rgba(247, 147, 26, 0.14);
+
+  --vp-c-warning-1: #FFD600;
+  --vp-c-warning-2: #EAB308;
+  --vp-c-warning-3: rgba(255, 214, 0, 0.14);
+  --vp-c-warning-soft: rgba(255, 214, 0, 0.14);
+
+  --vp-c-danger-1: #EF4444;
+  --vp-c-danger-2: #DC2626;
+  --vp-c-danger-3: rgba(239, 68, 68, 0.14);
+  --vp-c-danger-soft: rgba(239, 68, 68, 0.14);
+
+  /* 代码块 · 暗物质 + 橙色强调 */
+  --vp-code-color: #F7931A;
+  --vp-code-bg: rgba(247, 147, 26, 0.08);
+  --vp-code-block-bg: #0B0D11;
+}
+
+/* ---------- 4. 字体系统 ---------- */
+:root {
+  --vp-font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+  --vp-font-family-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+
+/* 标题用 Space Grotesk · 带几何感和技术质感 */
+.VPDoc h1,
+.VPDoc h2,
+.VPDoc h3,
+.VPDoc h4,
+.VPHero .name,
+.VPHero .text,
+.VPFeature .title,
+.vp-doc h1,
+.vp-doc h2,
+.vp-doc h3,
+.vp-doc h4 {
+  font-family: 'Space Grotesk', -apple-system, 'PingFang SC', sans-serif;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- 5. 按钮 · 壁炉橙渐变 + 辉光 ---------- */
+:root {
+  /* Brand button (主按钮) */
+  --vp-button-brand-border: transparent;
+  --vp-button-brand-text: #FFFFFF;
+  --vp-button-brand-bg: #F7931A;
+  --vp-button-brand-hover-border: transparent;
+  --vp-button-brand-hover-text: #FFFFFF;
+  --vp-button-brand-hover-bg: #EA580C;
+  --vp-button-brand-active-border: transparent;
+  --vp-button-brand-active-text: #FFFFFF;
+  --vp-button-brand-active-bg: #EA580C;
+
+  /* Alt button (次按钮) */
+  --vp-button-alt-border: rgba(255, 255, 255, 0.15);
+  --vp-button-alt-text: #FFFFFF;
+  --vp-button-alt-bg: transparent;
+  --vp-button-alt-hover-border: rgba(255, 255, 255, 0.4);
+  --vp-button-alt-hover-text: #FFFFFF;
+  --vp-button-alt-hover-bg: rgba(255, 255, 255, 0.06);
+}
+
+/* 主按钮 · 加渐变 + 辉光 */
+.VPButton.brand {
+  background: linear-gradient(to right, #EA580C, #F7931A) !important;
+  border: none !important;
+  border-radius: 9999px !important;
+  box-shadow: 0 0 20px -5px rgba(234, 88, 12, 0.5);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: all 0.3s ease;
+}
+
+.VPButton.brand:hover {
+  background: linear-gradient(to right, #F7931A, #FFD600) !important;
+  box-shadow: 0 0 30px -5px rgba(247, 147, 26, 0.7);
+  transform: translateY(-1px);
+}
+
+.VPButton.alt {
+  border-radius: 9999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+}
+
+.VPButton.alt:hover {
+  border-color: rgba(247, 147, 26, 0.5) !important;
+  background: rgba(247, 147, 26, 0.06) !important;
+}
+
+/* ---------- 6. Hero 区 · 网格背景 + 渐变标题 ---------- */
+.VPHero .name {
+  background: linear-gradient(to right, #F7931A, #FFD600);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  font-weight: 700;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  letter-spacing: -0.02em;
+}
+
+.VPHero .text {
+  color: #FFFFFF;
+  font-weight: 500;
+  font-size: clamp(1.5rem, 3.2vw, 2.5rem);
+}
+
+.VPHero .tagline {
+  color: #94A3B8;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+}
+
+/* 网格背景 · 区块链网格 · 覆盖整站主区域 */
+.VPContent,
+.VPHome {
+  position: relative;
+}
+
+.VPHome::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-size: 50px 50px;
+  background-image:
+    linear-gradient(to right, rgba(247, 147, 26, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(247, 147, 26, 0.06) 1px, transparent 1px);
+  -webkit-mask-image: radial-gradient(ellipse at center top, black 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse at center top, black 30%, transparent 75%);
+}
+
+/* Hero 区额外叠一层橙色辉光 */
+.VPHero::after {
+  content: '';
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 600px;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(circle, rgba(247, 147, 26, 0.15) 0%, transparent 70%);
+  filter: blur(80px);
+}
+
+.VPHero .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- 7. Feature 卡片 · 玻璃态 + 悬浮辉光 ---------- */
+.VPFeature {
+  background: linear-gradient(135deg, rgba(15, 17, 21, 0.9) 0%, rgba(15, 17, 21, 0.6) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 1rem !important;
+  backdrop-filter: blur(16px);
+  transition: all 0.3s ease !important;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 卡片左上角装饰性橙色短线 */
+.VPFeature::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  border-top: 1px solid #F7931A;
+  border-left: 1px solid #F7931A;
+  border-top-left-radius: 1rem;
+  opacity: 0.5;
+  transition: opacity 0.3s ease;
+}
+
+.VPFeature:hover {
+  transform: translateY(-4px);
+  border-color: rgba(247, 147, 26, 0.4) !important;
+  box-shadow:
+    0 0 40px -10px rgba(247, 147, 26, 0.3),
+    0 0 1px 0 rgba(247, 147, 26, 0.2) inset;
+}
+
+.VPFeature:hover::before {
+  opacity: 1;
+}
+
+.VPFeature .title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+.VPFeature .details {
+  color: #94A3B8;
+}
+
+/* ---------- 8. 导航栏 · 玻璃态 + 暗色 ---------- */
+.VPNav {
+  backdrop-filter: blur(12px);
+}
+
+.VPNavBar {
+  background: rgba(3, 3, 4, 0.7) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.VPNavBarTitle .title {
+  font-family: 'Space Grotesk', sans-serif !important;
+  font-weight: 600;
+  background: linear-gradient(to right, #F7931A, #FFD600);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.VPNavBarMenuLink {
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 0.85rem !important;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #94A3B8 !important;
+  transition: color 0.2s ease;
+}
+
+.VPNavBarMenuLink:hover,
+.VPNavBarMenuLink.active {
+  color: #F7931A !important;
+}
+
+/* ---------- 9. 侧边栏 · 技术感列表 ---------- */
+.VPSidebar {
+  background: #030304 !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.VPSidebarItem .text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.875rem;
+}
+
+.VPSidebarItem.level-0 > .item > .text {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #FFFFFF;
+  letter-spacing: 0.02em;
+}
+
+/* 侧边栏链接 hover · 橙色辉光 */
+.VPSidebarItem .link:hover .text,
+.VPSidebarItem .link.active .text {
+  color: #F7931A !important;
+}
+
+.VPSidebarItem .link.active::before {
+  background: linear-gradient(to bottom, #F7931A, #FFD600) !important;
+  box-shadow: 0 0 8px rgba(247, 147, 26, 0.6);
+}
+
+/* ---------- 10. 正文内容区 · 可读性优先 ---------- */
+.vp-doc h1 {
+  background: linear-gradient(to right, #FFFFFF, #F7931A);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.vp-doc h2 {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding-top: 2rem;
+  color: #FFFFFF;
+  position: relative;
+}
+
+/* h2 左侧橙色强调条 */
+.vp-doc h2::before {
+  content: '';
+  position: absolute;
+  left: -1rem;
+  top: calc(50% + 0.25rem);
+  transform: translateY(-50%);
+  width: 3px;
+  height: 1.2em;
+  background: linear-gradient(to bottom, #F7931A, #FFD600);
+  border-radius: 2px;
+  box-shadow: 0 0 8px rgba(247, 147, 26, 0.5);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.vp-doc h2:hover::before {
+  opacity: 1;
+}
+
+.vp-doc h3 {
+  color: #F7931A;
+  font-weight: 600;
+}
+
+.vp-doc a {
+  color: #F7931A;
+  text-decoration: none;
+  border-bottom: 1px dotted rgba(247, 147, 26, 0.4);
+  transition: all 0.2s ease;
+}
+
+.vp-doc a:hover {
+  border-bottom-color: #F7931A;
+  text-shadow: 0 0 8px rgba(247, 147, 26, 0.5);
+}
+
+/* 行内代码 · 橙色胶囊 */
+.vp-doc :not(pre) > code {
+  background: rgba(247, 147, 26, 0.1);
+  color: #F7931A;
+  border: 1px solid rgba(247, 147, 26, 0.2);
+  border-radius: 6px;
+  padding: 0.1em 0.4em;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.875em;
+  font-weight: 500;
+}
+
+/* 代码块 · 暗物质背景 + 橙色左边框 */
+.vp-doc div[class*='language-'] {
+  background: #0B0D11 !important;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-left: 2px solid rgba(247, 147, 26, 0.6);
+  border-radius: 0.75rem;
+}
+
+/* 表格 · 暗物质 + 橙色表头 */
+.vp-doc table {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: rgba(15, 17, 21, 0.6);
+  backdrop-filter: blur(8px);
+}
+
+.vp-doc tr {
+  background: transparent !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.vp-doc th {
+  background: rgba(247, 147, 26, 0.08) !important;
+  color: #F7931A !important;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(247, 147, 26, 0.2);
+}
+
+/* 引用块 · 橙色左条 */
+.vp-doc blockquote {
+  border-left: 3px solid #F7931A;
+  background: rgba(247, 147, 26, 0.04);
+  border-radius: 0 0.5rem 0.5rem 0;
+  padding: 1rem 1.25rem;
+  color: #CBD5E1;
+}
+
+.vp-doc blockquote > p {
+  color: #CBD5E1;
+}
+
+/* ---------- 11. 搜索框 · 技术感 ---------- */
+.DocSearch-Button {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 9999px !important;
+  backdrop-filter: blur(8px);
+}
+
+.DocSearch-Button:hover {
+  border-color: rgba(247, 147, 26, 0.4) !important;
+  box-shadow: 0 0 20px -10px rgba(247, 147, 26, 0.4);
+}
+
+.DocSearch-Button-Placeholder {
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 0.8rem;
+  color: #64748B !important;
+}
+
+.DocSearch-Search-Icon {
+  color: #F7931A !important;
+}
+
+/* ---------- 12. 页脚 ---------- */
+.VPFooter {
+  background: #030304 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  color: #64748B;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.03em;
+}
+
+/* ---------- 13. 移动端适配 ---------- */
+@media (max-width: 768px) {
+  .VPHero .name {
+    font-size: 2.25rem;
+  }
+
+  .VPHero .text {
+    font-size: 1.25rem;
+  }
+
+  .VPFeature::before {
+    width: 18px;
+    height: 18px;
+  }
+
+  .vp-doc h2::before {
+    display: none; /* 移动端省掉左侧强调条 */
+  }
+}
+
+/* ---------- 14. 减少动效偏好 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- 15. 选中文字 · 橙色高亮 ---------- */
+::selection {
+  background: rgba(247, 147, 26, 0.3);
+  color: #FFFFFF;
+}
