@@ -1,0 +1,17 @@
+{
+  "name": "claude-ide-notes",
+  "version": "1.0.0",
+  "description": "欣然的 Claude Code 新手学习笔记",
+  "type": "module",
+  "scripts": {
+    "dev": "vitepress dev docs",
+    "build": "vitepress build docs",
+    "preview": "vitepress preview docs"
+  },
+  "keywords": ["claude-code", "notes", "learning"],
+  "author": "欣然",
+  "license": "MIT",
+  "devDependencies": {
+    "vitepress": "^1.6.4"
+  }
+}
