@@ -7,7 +7,8 @@
 ## 工作流（硬约束，git hooks 强制）
 
 - **禁止在 main 上直接提交或直推 main**（pre-commit / pre-push hook 会拒绝）
-- 所有改动：`git checkout -b task/xxx|fix/xxx` → 提交 → push 分支 → PR → CI 绿（build 通过）→ squash 合并
+- **任何任务先开 issue**：把需求复述 + done condition 写进 `gh issue create`，再动手；无豁免，小改动也开
+- 所有改动：`git checkout -b task/<issue号>-xxx|fix/<issue号>-xxx` → 提交 → push 分支 → PR（body 写 `Fixes #<issue号>`）→ CI 绿（build 通过）→ squash 合并（issue 自动关闭）
 - 本仓库无测试，验证标准 = `npm run build` 成功 + 改动页面在 `npm run preview` 里人眼确认
 - 修 bug 是修根因，不准删除功能来消除症状
 - 新 clone / hooks 失效时执行一次：`npm run hooks:install`
