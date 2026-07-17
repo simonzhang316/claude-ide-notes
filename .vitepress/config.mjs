@@ -1,6 +1,9 @@
 // VitePress 配置文件
 // 这里定义：网站标题、导航栏、侧边栏、主题等
 
+const tokenizeSearchText = (text) =>
+  text.match(/[\p{Script=Han}]|(?:(?!\p{Script=Han})[\p{L}\p{N}_])+/gu) ?? []
+
 export default {
   // 网站标题（浏览器标签会显示）
   title: 'Claude IDE 学习档',
@@ -43,7 +46,13 @@ export default {
 
     // 搜索（本地全文搜索，免费）
     search: {
-      provider: 'local'
+      provider: 'local',
+      options: {
+        miniSearch: {
+          options: { tokenize: tokenizeSearchText },
+          searchOptions: { tokenize: tokenizeSearchText, combineWith: 'AND' }
+        }
+      }
     }
   }
 }
