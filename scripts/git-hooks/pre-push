@@ -1,0 +1,14 @@
+#!/bin/sh
+# 禁止直推 main——main 只接受 PR 合并。
+# 特批场景（流水线回滚推送）：PIPELINE_ALLOW_MAIN=1 覆盖。
+if [ "${PIPELINE_ALLOW_MAIN:-}" = "1" ]; then
+  exit 0
+fi
+while read -r _local_ref _local_sha remote_ref _remote_sha; do
+  if [ "$remote_ref" = "refs/heads/main" ]; then
+    echo "✗ 禁止直接 push main。main 只能通过 PR 合并更新。" >&2
+    echo "  特批（仅限流水线回滚等）：PIPELINE_ALLOW_MAIN=1 git push ..." >&2
+    exit 1
+  fi
+done
+exit 0

@@ -1,0 +1,11 @@
+#!/bin/sh
+# 禁止在 main 上直接提交——所有改动走 task/fix 分支 + PR。
+# 流水线 revert 等特批场景：PIPELINE_ALLOW_MAIN=1 覆盖。
+branch=$(git symbolic-ref --short HEAD 2>/dev/null)
+if [ "$branch" = "main" ] && [ "${PIPELINE_ALLOW_MAIN:-}" != "1" ]; then
+  echo "✗ 禁止直接提交到 main。" >&2
+  echo "  正确流程：git checkout -b <task/xxx|fix/xxx> → 提交 → push → PR → CI → merge" >&2
+  echo "  特批（仅限流水线回滚等）：PIPELINE_ALLOW_MAIN=1 git commit ..." >&2
+  exit 1
+fi
+exit 0
